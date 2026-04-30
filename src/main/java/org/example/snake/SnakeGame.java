@@ -151,4 +151,24 @@ public class SnakeGame {
         }
         return map;
     }
+
+    public static void writeIntoFile(ArrayList<ArrayList<String>> map) throws IOException {
+        PrintWriter writer = new PrintWriter(mapFile, StandardCharsets.UTF_8);
+        for (ArrayList<String> row : map) {
+            for (String ch : row) {
+                writer.print(ch + " ");
+            }
+            writer.println();
+        }
+        writer.close();
+    }
+
+    public static void writeSnakeInfo(ArrayList<int[]> snake) throws IOException {
+        PrintWriter writer = new PrintWriter(snakeBodyFile, StandardCharsets.UTF_8);
+        for (int[] point : snake) {
+            writer.print(point[0] + " " + point[1] + " ");
+            writer.println();
+        }
+        writer.close();
+    }
 }
