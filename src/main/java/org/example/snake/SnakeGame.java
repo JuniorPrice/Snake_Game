@@ -138,4 +138,17 @@ public class SnakeGame {
             System.out.println();
         }
     }
+
+    public static ArrayList<ArrayList<String>> updateMap(ArrayList<ArrayList<String>> map, ArrayList<int[]> snake) {
+        for (int i = 0; i < map.size(); i++) {
+            for (int j = 0; j < map.get(i).size(); j++) {
+                if (contains(snake, new int[]{i, j})) {
+                    map.get(i).set(j, "o");
+                } else {
+                    map.get(i).set(j, "-");
+                }
+            }
+        }
+        return map;
+    }
 }
