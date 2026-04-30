@@ -11,7 +11,43 @@ public class SnakeGame {
     static String snakeBodyFile = "src/main/java/org/example/snake/snakeBody.txt";
 
     public static void main(String[] args) throws IOException {
+        ArrayList<ArrayList<String>> map = new ArrayList<>();
+        ArrayList<int[]> snake = new ArrayList<>();
+        int[] head;
+        File mapF = new File(mapFile);
+        File snakeF = new File(snakeBodyFile);
 
+        if (args.length == 1 && args[0].equalsIgnoreCase("reset")) {
+            System.out.println("Reset Done!");
+            reset();
+            return;
+        }
+
+        try (Scanner scan = new Scanner(mapF)) {
+            while (scan.hasNextLine()) {
+                ArrayList<String> line = new ArrayList<>(Arrays.asList(scan.nextLine().split(" ")));
+                map.add(line);
+            }
+            if (!validateMap(map)) {
+                return;
+            }
+            Scanner scanSnake = new Scanner(snakeF);
+            if (scanSnake.hasNextLine()) {
+                while (scanSnake.hasNextLine()) {
+                    String[] point = scanSnake.nextLine().split(" ");
+                    snake.add(new int[]{Integer.parseInt(point[0]), Integer.parseInt(point[1])});
+                }
+            } else {
+                for (int i = 0; i < map.size(); i++) {
+                    for (int j = 0; j < map.get(i).size(); j++) {
+                        if (map.get(i).get(j).equals("o")) {
+                            snake.add(new int[]{i, j});
+                        }
+                    }
+                }
+            }
+            head = snake.get(snake.size() - 1);
+        }
     }
 
     public static void usage() {
