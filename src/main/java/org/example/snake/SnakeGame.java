@@ -125,4 +125,17 @@ public class SnakeGame {
         snakeWriter.print("");
         snakeWriter.close();
     }
+
+    public static void printingMap(ArrayList<ArrayList<String>> map, ArrayList<int[]> snake) {
+        for (int i = 0; i < map.size(); i++) {
+            for (int j = 0; j < map.get(i).size(); j++) {
+                if (contains(snake, new int[]{i, j})) {
+                    System.out.print("o ");
+                } else {
+                    System.out.print("- ");
+                }
+            }
+            System.out.println();
+        }
+    }
 }
