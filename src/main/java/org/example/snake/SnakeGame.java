@@ -41,4 +41,34 @@ public class SnakeGame {
         }
         return false;
     }
+
+    public static boolean validateMap(ArrayList<ArrayList<String>> map) {
+        for (int i = 0; i < map.size(); i++) {
+            if (map.size() < 15 || map.get(i).size() < 15) {
+                System.out.println("Map too small. Must be at least 15x15");
+                return false;
+            }
+        }
+        for (ArrayList<String> row : map) {
+            for (String cell : row) {
+                if (!cell.equals("o") && !cell.equals("-")) {
+                    System.out.println("Invalid character. Use only 'o' and '-'");
+                    return false;
+                }
+            }
+        }
+        int snakeLength = 0;
+        for (ArrayList<String> row : map) {
+            for (String cell : row) {
+                if (cell.equals("o")) {
+                    snakeLength++;
+                }
+            }
+        }
+        if (snakeLength < 5) {
+            System.out.println("Snake too short. Must be at least length 5");
+            return false;
+        }
+        return true;
+    }
 }
