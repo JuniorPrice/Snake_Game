@@ -171,4 +171,20 @@ public class SnakeGame {
         }
         writer.close();
     }
+
+    public static String getVMessage(ArrayList<int[]> snake, String direction, int[] head) {
+        boolean right = !contains(snake, new int[]{head[0], head[1] + 1});
+        boolean left = !contains(snake, new int[]{head[0], head[1] - 1});
+        boolean up = !contains(snake, new int[]{head[0] - 1, head[1]});
+        boolean down = !contains(snake, new int[]{head[0] + 1, head[1]});
+        String vMessage = "You hit the snake body. Open directions: ";
+        if (!right && !left && !up && !down) {
+            return "You are stuck! Type reset to reset the game.";
+        }
+        if (right && !direction.equals("right")) vMessage += "(right) ";
+        if (left && !direction.equals("left")) vMessage += "(left) ";
+        if (up && !direction.equals("up")) vMessage += "(up) ";
+        if (down && !direction.equals("down")) vMessage += "(down) ";
+        return vMessage;
+    }
 }
