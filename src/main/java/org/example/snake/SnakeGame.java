@@ -32,4 +32,13 @@ public class SnakeGame {
             return false;
         }
     }
+
+    public static boolean contains(ArrayList<int[]> arr, int[] element) {
+        for (int[] el : arr) {
+            if (Arrays.equals(el, element)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
