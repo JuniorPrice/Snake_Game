@@ -187,4 +187,48 @@ public class SnakeGame {
         if (down && !direction.equals("down")) vMessage += "(down) ";
         return vMessage;
     }
+
+    public static boolean validateMove(ArrayList<int[]> snake, String direction, int[] head, int steps) {
+        ArrayList<int[]> tempSnake = new ArrayList<>(snake);
+        int validSteps = 0;
+        String vMessage = getVMessage(snake, direction, head);
+
+        if (direction.equals("right")) {
+            for (int i = 1; i <= steps; i++) {
+                if (!contains(tempSnake, new int[]{head[0], head[1] + i})) {
+                    validSteps++;
+                } else break;
+                tempSnake.remove(0);
+            }
+        } else if (direction.equals("left")) {
+            for (int i = 1; i <= steps; i++) {
+                if (!contains(tempSnake, new int[]{head[0], head[1] - i})) {
+                    validSteps++;
+                } else break;
+                tempSnake.remove(0);
+            }
+        } else if (direction.equals("up")) {
+            for (int i = 1; i <= steps; i++) {
+                if (!contains(tempSnake, new int[]{head[0] - i, head[1]})) {
+                    validSteps++;
+                } else break;
+                tempSnake.remove(0);
+            }
+        } else if (direction.equals("down")) {
+            for (int i = 1; i <= steps; i++) {
+                if (!contains(tempSnake, new int[]{head[0] + i, head[1]})) {
+                    validSteps++;
+                } else break;
+                tempSnake.remove(0);
+            }
+        }
+        if (validSteps != steps) {
+            if (validSteps > 0) {
+                System.out.println("Available steps in " + direction + ": " + validSteps);
+            }
+            System.out.println(vMessage);
+            return false;
+        }
+        return true;
+    }
 }
