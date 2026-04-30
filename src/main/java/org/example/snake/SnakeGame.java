@@ -47,6 +47,40 @@ public class SnakeGame {
                 }
             }
             head = snake.get(snake.size() - 1);
+
+            String direction;
+            int steps = 1;
+            if (args.length == 1 && (args[0].equalsIgnoreCase("right") || args[0].equalsIgnoreCase("left") ||
+                    args[0].equalsIgnoreCase("up") || args[0].equalsIgnoreCase("down"))) {
+                direction = args[0].toLowerCase();
+            } else if (args.length == 2 && isNumeric(args[1]) && Integer.parseInt(args[1]) > 0 &&
+                    (args[0].equalsIgnoreCase("right") || args[0].equalsIgnoreCase("left") ||
+                    args[0].equalsIgnoreCase("up") || args[0].equalsIgnoreCase("down"))) {
+                direction = args[0].toLowerCase();
+                steps = Integer.parseInt(args[1]);
+            } else {
+                usage();
+                return;
+            }
+            if (validateMove(snake, direction, head, steps)) {
+                for (int i = 0; i < steps; i++) {
+                    if (direction.equals("right")) {
+                        head = new int[]{head[0], (head[1] + 1) % map.get(0).size()};
+                    } else if (direction.equals("left")) {
+                        head = new int[]{head[0], Math.abs(head[1] - 1) % map.get(0).size()};
+                    } else if (direction.equals("up")) {
+                        head = new int[]{((head[0] - 1) % map.size() + map.size()) % map.size(), head[1]};
+                    } else if (direction.equals("down")) {
+                        head = new int[]{((head[0] + 1) % map.size() + map.size()) % map.size(), head[1]};
+                    }
+                    snake.add(head);
+                    snake.remove(0);
+                }
+                System.out.println("Current status:");
+                printingMap(map, snake);
+                writeIntoFile(updateMap(map, snake));
+                writeSnakeInfo(snake);
+            }
         }
     }
 
