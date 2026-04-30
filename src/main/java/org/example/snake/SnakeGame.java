@@ -13,4 +13,14 @@ public class SnakeGame {
     public static void main(String[] args) throws IOException {
 
     }
+
+    public static void usage() {
+        System.out.println("[usage]");
+        System.out.println("SnakeGame <direction> <steps>");
+        System.out.println("<direction>: right, left, up, down");
+        System.out.println("<steps>: positive number (default 1)");
+        System.out.println();
+        System.out.println("[reset]");
+        System.out.println("SnakeGame reset");
+    }
 }
