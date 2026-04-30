@@ -71,4 +71,22 @@ public class SnakeGame {
         }
         return true;
     }
+
+    public static void reset() throws IOException {
+        PrintWriter mapWriter = new PrintWriter(mapFile, StandardCharsets.UTF_8);
+        for (int i = 0; i < 15; i++) {
+            for (int j = 0; j < 15; j++) {
+                if (i == 7 && j > 2 && j < 12) {
+                    mapWriter.print("o ");
+                } else {
+                    mapWriter.print("- ");
+                }
+            }
+            mapWriter.println();
+        }
+        mapWriter.close();
+        PrintWriter snakeWriter = new PrintWriter(snakeBodyFile, StandardCharsets.UTF_8);
+        snakeWriter.print("");
+        snakeWriter.close();
+    }
 }
